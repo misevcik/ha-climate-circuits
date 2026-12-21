@@ -13,6 +13,7 @@ FRONTEND_URL: Final = f"/{DOMAIN}_frontend"
 CARD_FILES: Final = (
     "climate-circuits-curve-card.js",
     "climate-circuits-schema-card.js",
+    "climate-circuits-station-card.js",
 )
 
 EVALUATE_INTERVAL: Final = 30  # s, also without a state change

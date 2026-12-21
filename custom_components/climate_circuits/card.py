@@ -1,4 +1,4 @@
-"""Serve the cards (curve, schema) and register them as Lovelace resources.
+"""Serve the cards (curve, schema, station) and register them as Lovelace resources.
 
 Not add_extra_js_url: an extra module runs before HA swaps in the scoped custom element
 registry and the card gets lost. It stays as the fallback for YAML dashboards.

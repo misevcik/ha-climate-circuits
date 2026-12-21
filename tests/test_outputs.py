@@ -665,7 +665,34 @@ async def test_mode_sensor_tells_the_schema_card_its_entities(hass, house) -> No
     assert circuit["mixer_state"] == "sensor.f1_mixer_state"
     assert circuit["target"] == "sensor.f1_target_water_temperature"
     assert circuit["supply"] == SUPPLY
+    assert circuit["return"] is None
     assert layout["hot_water"] is None
+
+
+async def test_the_return_sensor_is_only_shown(hass, make_entry) -> None:
+    returned = "sensor.return_water"
+    hass.states.async_set(returned, "27.5")
+    entry = make_entry(
+        circuit_data("F1", outputs={"supply_sensor": SUPPLY, "return_sensor": returned})
+    )
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    (circuit,) = hass.states.get("sensor.climate_circuits_mode").attributes["layout"]["circuits"]
+    assert circuit["return"] == returned
+    assert hass.states.get("sensor.f1_return_sensor") is not None
+    assert returned not in next(iter(entry.runtime_data.circuits.values())).inputs()
+
+
+async def test_layout_leaves_out_a_removed_pump_and_mixer(hass, house) -> None:
+    # Their entities stay in the registry, the cards must not show them as unavailable.
+    entry = house.entry
+    subentry = next(s for s in entry.subentries.values() if s.title == "F1")
+    data = {**subentry.data, "outputs": {"supply_sensor": SUPPLY}}
+    hass.config_entries.async_update_subentry(entry, subentry, data=data)  # reloads
+    await hass.async_block_till_done()
+    (circuit,) = hass.states.get("sensor.climate_circuits_mode").attributes["layout"]["circuits"]
+    assert circuit["supply"] == SUPPLY
+    assert (circuit["pump"], circuit["mixer"], circuit["mixer_state"]) == (None, None, None)
 
 
 async def test_relay_board_connecting_at_start_is_not_a_drop_out(hass, house, clock) -> None:

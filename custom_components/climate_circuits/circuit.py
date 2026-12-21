@@ -117,6 +117,7 @@ class Circuit(Listeners):
             "mixer_open": s.mixer_open,
             "mixer_close": s.mixer_close,
             "supply_sensor": s.supply_sensor,
+            "return_sensor": s.return_sensor,
             "mixer_position": s.mixer_position,
         }
 

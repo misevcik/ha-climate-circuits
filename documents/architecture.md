@@ -66,7 +66,7 @@ custom_components/climate_circuits/
 ├── card.py               sprístupnenie kariet a registrácia ako Lovelace resource
 ├── states.py             čítanie stavov entít, volanie služieb
 ├── sensor.py, binary_sensor.py, select.py, switch.py, number.py
-└── frontend/             karta krivky a karta schémy
+└── frontend/             karta krivky, schémy a rýchlosady
 ```
 
 ```mermaid
@@ -446,6 +446,12 @@ Cieľová teplota vody sa nezapisuje, mení sa príliš často. Texty sú v jazy
 - Okruhy sú zoradené podľa zdroja, každá nádrž pokrýva svoje okruhy, takže funguje pre ľubovoľný počet zdrojov a okruhov.
 - 0.1.14: voliteľný **zdroj tepla** pri zdroji (polia `heater_name`, `heater_supply`, `heater_return` – tepelné čerpadlo/kotol s výstupom a spiatočkou; bez nich karta bez neho), pri TÚV trojcestný ventil k nádrži TÚV; názov nádrže TUV (`tank_name`); krajší zmiešavač (teleso, pohon, krúžok otvorenia) a čerpadlo (obežné koleso sa točí pri chode); voľba karty `language`.
 - 0.1.12: bez zoznamu prehľadových senzorov (dajú sa pridať ako bežné entity); nový riadok **Zásobník TÚV** s cirkuláciou: teplota spiatočky cirkulácie, zapne pod / vypne pri, čerpadlo, stav. Teplota a nastavená teplota zásobníka z nepovinných polí `tank_sensor`, `tank_setpoint` v sekcii Cirkulácia TUV (iba na zobrazenie).
+
+## Karta rýchlosady – Hotové (0.1.33)
+- `custom:climate-circuits-station-card` (`frontend/climate-circuits-station-card.js`): jeden okruh nakreslený ako čerpadlová skupina – teplomery spiatočky a výstupu, vrtuľka čerpadla (pri chode zelená a točí sa), poloha zmiešavača v %. Iba zobrazuje.
+- Nastavenie: `circuit` (názov okruhu, inak prvý), voliteľne `title`, `min`, `max`, `mirror`, `language`. Entity berie z atribútu `layout` rovnako ako karta schémy.
+- Spiatočka: nepovinné pole okruhu `return_sensor` (Výstupy), v `layout` ako `return`; riadenie ho nepoužíva, nie je medzi vstupmi okruhu.
+- Chýbajúca časť: bez čerpadla alebo zmiešavača kryt, bez jedného snímača jeden teplomer v strede.
 
 ## Karta krivky – Hotové
 

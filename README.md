@@ -110,6 +110,21 @@ language: sk   # optional, the card's language when it differs from Home Assista
 
 Optional, only for the card: a heat source can name what heats it (heat pump, boiler) with its supply and return temperatures – the card then draws it left of the source, with the diverting valve to the hot water tank. The hot water tank can have its own name.
 
+## Station card
+
+One circuit drawn as its pump station: dial thermometers for the return and the supply, the pump (its impeller is green and turns while the pump runs) and the mixing valve with its position in %. A circuit without a pump, a mixer or one of the sensors shows a blank cover or a single dial. The return temperature is an optional sensor in the circuit's *Outputs*, only for this card. Click any part for its details; the card switches nothing.
+
+![Station card](documents/station-card.png)
+
+```yaml
+type: custom:climate-circuits-station-card
+circuit: F1       # the circuit's name; without it the first circuit
+title: Ground floor   # optional, default the circuit's name
+max: 80           # optional dial range, default 0–120 °C (min, max)
+mirror: true      # optional, the supply on the left
+language: sk      # optional
+```
+
 ## How the mixing valve is driven
 
 The valve has no position feedback, so the integration counts how long each relay runs, whoever switches it. Every 30 s it compares the supply temperature with the target. Outside the hysteresis it moves the valve by a step proportional to the difference (4 % per °C, 2–20 %), then waits for the settle time until the water reaches the sensor, and skips a move while the temperature is already heading for the target. When the heat source temperature changes, the valve is moved at once so the supply stays the same. All of this is set per circuit with numbers on the circuit's device; without demand the valve closes. At an end stop it adds a short pulse at most every 10 minutes. The position is saved across restarts. The valve is homed (closed for one full travel) when the position is unknown: on the first start, when a move was cut off, after a relay was unavailable for more than 5 s during a move, and after 7 days without moving. A relay unavailable for longer stops the mixer and is logged in Activity, as is its return. Homing on every Home Assistant start is a switch on the house device.

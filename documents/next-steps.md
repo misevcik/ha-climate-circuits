@@ -228,3 +228,8 @@ Kód hotový lokálne (151 testov, ruff OK): čerpadlá okruhov, vlastná poloha
 - [ ] Špirála do akumulačky: používateľ meria kábel (4 × 1,5 mm², istič 16 A, napája tepelko) a závit nátrubky; kábel na vložku nestačí
 - [ ] Modbus tepelka: CN12 „Modbus“ (CN23 overiť), mapa registrov od AUX alebo zistiť čítaním. Nie CN13
 - [ ] Ranný nábeh: rozložiť útlm spální, Entry 23 → 22 °C – čaká na používateľa
+
+## 2026-12-21 – karta rýchlosady
+- [x] Karta `climate-circuits-station-card` a pole okruhu Teplota spiatočky – kód, preklady, testy, dokumentácia (259 testov, ruff OK)
+- [x] Schválenie používateľa, code review, vydanie 0.1.33
+- [ ] Kontrola karty v HA (v dome, potom u zákazníka po nastavení okruhov)

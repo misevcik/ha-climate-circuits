@@ -128,6 +128,7 @@ class CircuitSettings:
     pump_run_on: float
     mixer: MixerSettings = MixerSettings()
     source: str | None = None  # subentry id of the heat source it takes water from
+    return_sensor: str | None = None  # only shown on the station card
 
     @classmethod
     def from_data(cls, data: Mapping[str, Any]) -> CircuitSettings:
@@ -148,6 +149,7 @@ class CircuitSettings:
             pump_run_on=float(outputs.get("pump_run_on", DEFAULT_PUMP_RUN_ON)),
             mixer=mixer_settings(data),
             source=outputs.get("source"),
+            return_sensor=outputs.get("return_sensor"),
         )
 
     @property

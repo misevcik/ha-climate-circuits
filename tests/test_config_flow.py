@@ -82,8 +82,13 @@ async def test_add_circuit(hass: HomeAssistant, make_entry) -> None:
     result = await hass.config_entries.subentries.async_configure(result["flow_id"], data)
     assert result["errors"] == {"base": "mixer_needs_both_relays"}
 
-    data["outputs"] |= {"mixer_close": "switch.close", "supply_sensor": "sensor.supply"}
+    data["outputs"] |= {
+        "mixer_close": "switch.close",
+        "supply_sensor": "sensor.supply",
+        "return_sensor": "sensor.return",
+    }
     result = await hass.config_entries.subentries.async_configure(result["flow_id"], data)
     assert result["type"] is FlowResultType.CREATE_ENTRY
     subentry = next(iter(entry.subentries.values()))
     assert subentry.title == "F1"
+    assert subentry.data["outputs"]["return_sensor"] == "sensor.return"

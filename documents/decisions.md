@@ -3,6 +3,14 @@
 Architektúra: [architecture.md](architecture.md) (pôvodný Claude Docs dokument z 1. 10. je zastaraný)
 Názov: **Climate Circuits**, doména `climate_circuits`, repozitár `ha-climate-circuits`.
 
+## 2026-12-21 – 0.1.33: karta rýchlosady v integrácii
+- Používateľ chcel kartu podľa fotky rýchlosady (pre inštaláciu u zákazníka). Samostatná karta polohu zmiešavača nepozná (dve relé bez spätnej väzby), integrácia ju počíta z času chodu relé. Rozhodnutie používateľa: karta bude súčasťou Climate Circuits, nie samostatný repozitár.
+- `custom:climate-circuits-station-card`, náhľad [station-card.png](station-card.png). Vzhľad schválený po krokoch: zmiešavač len v % (bez kontroliek smeru), čerpadlo len ako menšia vrtuľka, bez potrubia.
+- Nové nepovinné pole okruhu **Teplota spiatočky** (`return_sensor`), iba na zobrazenie.
+- Code review (high) našlo 3 chyby, opravené: odstránené čerpadlo/zmiešavač ostávali v `layout` (entita v registri) a karta ich kreslila ako nedostupné – `layout` ich teraz uvádza, len keď ich okruh má (platí aj pre kartu schémy); okruh s medzerou na konci názvu sa nedal vybrať; neplatné `language` nechalo kartu prázdnu, teraz vypíše chybu.
+- Overené: 259 testov, ruff OK, karta v node s náhradným DOM a vykreslením. V HA zatiaľ nevidená.
+- Používateľ schválil vydanie 0.1.33. Čaká: kontrola karty na HA.
+
 ## 2026-11-17 – code review 0.1.32 (cirkulácia TUV), opravy pred vydaním
 - Používateľ: „sprav code review, commit a release“. Tri kolá review (high), opravené:
   - teplota zásobníka pod 5 °C (porucha senzora, 0 / −127 °C) sa ignoruje – inak by cirkulácia stála natrvalo;

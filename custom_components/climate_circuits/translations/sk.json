@@ -225,10 +225,12 @@
                 "mixer_open": "Relé zmiešavača otvor",
                 "mixer_close": "Relé zmiešavača zatvor",
                 "supply_sensor": "Teplota vody za zmiešavačom",
+                "return_sensor": "Teplota spiatočky",
                 "mixer_position": "Poloha zmiešavača",
                 "source": "Zdroj tepla"
               },
               "data_description": {
+                "return_sensor": "Iba sa zobrazuje na karte rýchlosady, riadenie neovplyvňuje.",
                 "mixer_position": "Cover starej integrácie; jeho poloha slúži iba ako prvý odhad, kým sa ventil nezahomuje.",
                 "source": "Odkiaľ okruh berie vodu. Keď je v dome jediný zdroj tepla, použije sa, aj keď nie je vybraný."
               }
@@ -289,10 +291,12 @@
                 "mixer_open": "Relé zmiešavača otvor",
                 "mixer_close": "Relé zmiešavača zatvor",
                 "supply_sensor": "Teplota vody za zmiešavačom",
+                "return_sensor": "Teplota spiatočky",
                 "mixer_position": "Poloha zmiešavača",
                 "source": "Zdroj tepla"
               },
               "data_description": {
+                "return_sensor": "Iba sa zobrazuje na karte rýchlosady, riadenie neovplyvňuje.",
                 "mixer_position": "Cover starej integrácie; jeho poloha slúži iba ako prvý odhad, kým sa ventil nezahomuje.",
                 "source": "Odkiaľ okruh berie vodu. Keď je v dome jediný zdroj tepla, použije sa, aj keď nie je vybraný."
               }
@@ -605,6 +609,9 @@
       },
       "linked_supply_sensor": {
         "name": "Senzor za zmiešavačom"
+      },
+      "linked_return_sensor": {
+        "name": "Senzor spiatočky"
       },
       "linked_mixer_position": {
         "name": "Starý cover zmiešavača"

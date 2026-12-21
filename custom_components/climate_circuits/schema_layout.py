@@ -1,6 +1,6 @@
-"""What the schema card shows: the entities of every source, circuit and the hot water.
+"""What the schema and station cards show: the entities of every source, circuit and hot water.
 
-The card reads this from the mode sensor, so it needs no configuration.
+The cards read this from the mode sensor, so they need no entities configured.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 
 def schema_layout(house: House) -> dict[str, Any]:
-    """Which entity shows what, for the schema card: it needs no configuration."""
+    """Which entity shows what, for the schema and station cards."""
     hass, entry_id = house.hass, house.entry.entry_id
 
     def find(platform: str, owner: str, key: str) -> str | None:
@@ -23,6 +23,8 @@ def schema_layout(house: House) -> dict[str, Any]:
     circuits = []
     for c in house.circuits.values():
         source = c.source()
+        # An entity of a removed pump or mixer stays in the registry, so ask the circuit first.
+        has_position = c.mixer or c.settings.mixer_position
         circuits.append(
             {
                 "name": c.name,
@@ -31,10 +33,11 @@ def schema_layout(house: House) -> dict[str, Any]:
                 "target": find("sensor", c.id, "target_water_temperature"),
                 "zones": find("sensor", c.id, "calling_zones"),
                 "demand": find("binary_sensor", c.id, "demand"),
-                "pump": find("binary_sensor", c.id, "pump"),
-                "mixer": find("sensor", c.id, "mixer_position"),
-                "mixer_state": find("sensor", c.id, "mixer_state"),
+                "pump": find("binary_sensor", c.id, "pump") if c.pump else None,
+                "mixer": find("sensor", c.id, "mixer_position") if has_position else None,
+                "mixer_state": find("sensor", c.id, "mixer_state") if c.mixer else None,
                 "supply": c.settings.supply_sensor,
+                "return": c.settings.return_sensor,
                 "control": find("switch", c.id, "circuit_control"),
             }
         )
